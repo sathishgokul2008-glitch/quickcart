@@ -1,39 +1,34 @@
-import { useState } from 'react'; // ← Add this import
-import Header from './components/Header';
-import ProductList from './components/ProductList';
-import { products } from './data/products';
-import './styles/App.css';
+// src/components/Header.jsx
+import { Link, useNavigate } from "react-router-dom";
+import { useCart } from "../context/CartContext";
+import { useState } from "react";
 
-function App() {
-  // TODO: Add state for cart items (array)
-  // Hint: const [cart, setCart] = useState([]);
-  
-  // TODO: Add state for cart visibility (boolean)
-  // Hint: const [isCartOpen, setIsCartOpen] = useState(false);
+const Header = () => {
+  const { cart } = useCart();
+  const navigate = useNavigate();
+  const [search, setSearch] = useState("");
 
-  // TODO: Create addToCart function
-  // This function should:
-  // 1. Check if item already exists in cart
-  // 2. If yes, increase quantity
-  // 3. If no, add new item with quantity 1
-  
-  // TODO: Create removeFromCart function
-  // This function should filter out the item by id
-  
-  // TODO: Create updateQuantity function
-  // This function should update the quantity of a specific item
-  
-  // TODO: Create toggleCart function
-  // This function should toggle isCartOpen between true/false
+  const handleSearch = (e) => {
+    setSearch(e.target.value);
+    navigate(`/?search=${e.target.value}`);
+  };
 
   return (
-    <div className="app">
-      <Header />
-      <main className="main-content">
-        <ProductList products={products} />
-      </main>
-    </div>
+    <header>
+      <nav>
+        <Link to="/">Home</Link>
+        <Link to="/category/Electronics">Electronics</Link>
+        <Link to="/category/Fashion">Fashion</Link>
+        <Link to="/cart">Cart ({cart.length})</Link>
+        <input
+          type="text"
+          placeholder="Search products..."
+          value={search}
+          onChange={handleSearch}
+        />
+      </nav>
+    </header>
   );
-}
+};
 
-export default App;
+export default Header;
